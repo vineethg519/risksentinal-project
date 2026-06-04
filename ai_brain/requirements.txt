@@ -1,0 +1,6 @@
+langgraph
+langchain
+langchain-community
+httpx
+mcp
+langchain-ollama
