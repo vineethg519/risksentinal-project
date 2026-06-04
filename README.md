@@ -4,7 +4,7 @@
 
 Risk Sentinel is an Agentic AI solution designed to move beyond traditional static dashboards. It builds "Agentic Sentinels" that proactively monitor, analyze, and mitigate silent data drift in transaction and loan environments before they impact business outcomes. 
 
-![Risk Sentinel Architecture](architecture.jpg) 
+![Risk Sentinel Architecture](architecture.png) 
 
 ## 🔄 Architecture & Project Flow
 
