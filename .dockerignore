@@ -1,0 +1,11 @@
+.git
+.gradle
+build
+venv
+.venv
+.idea
+node_modules
+.env*
+test-results
+playwright-report
+docs

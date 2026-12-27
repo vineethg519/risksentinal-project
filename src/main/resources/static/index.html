@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Risk Sentinel: an explainable autopay risk monitoring sandbox with synthetic accounts."
+    />
+    <meta name="theme-color" content="#101f21" />
+    <title>Risk Sentinel · Risk operations</title>
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <aside class="sidebar">
+      <a class="brand" href="./"
+        ><span class="brand-mark">◈</span
+        ><span
+          >risk<span class="brand-light">sentinel</span
+          ><small>INTELLIGENCE IN MOTION</small></span
+        ></a
+      >
+      <div class="workspace">
+        <span class="workspace-avatar">RS</span>
+        <div>Sentinel workspace<small>Portfolio environment</small></div>
+        <span class="workspace-check">⌄</span>
+      </div>
+      <p class="nav-label">WORKSPACE</p>
+      <nav aria-label="Main navigation">
+        <a class="nav-item active" href="#overview"
+          ><span>▦</span>Overview<span class="nav-dot"></span></a
+        ><a class="nav-item" href="#accounts"><span>◎</span>Account monitor</a
+        ><a class="nav-item" href="#lab"><span>⌘</span>Scenario lab</a
+        ><a class="nav-item" href="#workflow"
+          ><span>⇄</span>Decision workflow</a
+        >
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="environment">
+          <span class="pulse"></span> Synthetic data only<small
+            >No payment execution. No real accounts.</small
+          >
+        </div>
+        <a
+          href="https://github.com/vineethg519/risksentinal-project"
+          target="_blank"
+          rel="noreferrer"
+          class="source-link"
+          >View source code <span>↗</span></a
+        >
+        <div class="profile">
+          <span class="avatar">VG</span>
+          <div>Vineeth G.<small>Project developer</small></div>
+          <span class="profile-dot"></span>
+        </div>
+      </div>
+    </aside>
+    <div class="shell">
+      <header class="topbar">
+        <div>Workspace <span>/</span> <strong>Risk overview</strong></div>
+        <div class="topbar-right">
+          <span id="mode" class="mode">Connecting…</span
+          ><span class="divider"></span><span class="avatar small">VG</span>
+        </div>
+      </header>
+      <main id="main">
+        <section id="overview" class="intro">
+          <div>
+            <div class="eyebrow">
+              <span class="pulse"></span> EXPLAINABLE RISK OPERATIONS
+            </div>
+            <h1>See the risk. Before it happens.</h1>
+            <p>
+              Catch quiet shifts in income before they become missed payments.
+            </p>
+          </div>
+          <button id="refresh" class="button primary">
+            <span>↻</span> Run assessment
+          </button>
+        </section>
+        <div id="notice" class="notice" role="status">
+          Loading the synthetic portfolio…
+        </div>
+        <section class="metrics" aria-label="Portfolio summary">
+          <article class="metric">
+            <div>Monitored accounts <span>◎</span></div>
+            <strong id="total">—</strong
+            ><small>Curated synthetic scenarios</small>
+          </article>
+          <article class="metric">
+            <div>Needs attention <span class="orange">⚑</span></div>
+            <strong id="high">—</strong
+            ><small
+              ><span class="tiny-dot orange-bg"></span>Projected payment
+              shortfall</small
+            >
+          </article>
+          <article class="metric">
+            <div>Income drift alerts <span class="purple">↘</span></div>
+            <strong id="drift">—</strong
+            ><small>At least 20% below baseline</small>
+          </article>
+          <article class="metric">
+            <div>Total funding gap <span class="teal">＄</span></div>
+            <strong id="gap">—</strong
+            ><small>Across the selected portfolio</small>
+          </article>
+        </section>
+        <div class="overview-grid">
+          <section class="panel trend-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Income signal</h2>
+                <p>Historical deposits vs. the next expected deposit</p>
+              </div>
+              <span class="chip">Selected account</span>
+            </div>
+            <div class="chart-legend">
+              <span><i class="legend-dot teal-bg"></i>Deposit amount</span
+              ><span><i class="legend-line"></i>Historical baseline</span>
+            </div>
+            <div
+              id="chart"
+              class="chart"
+              role="img"
+              aria-label="Income deposits"
+            ></div>
+            <div class="chart-foot">
+              <span id="signal-text">Detecting the next signal…</span
+              ><span class="chip">4-deposit baseline</span>
+            </div>
+          </section>
+          <section class="panel insight-panel">
+            <div class="insight-icon">✧</div>
+            <div class="eyebrow">SENTINEL INSIGHT</div>
+            <h2 id="insight-title">Follow the signal.</h2>
+            <p id="insight-body">
+              Select an account to inspect the payment timing and income drift.
+            </p>
+            <div class="insight-bottom">
+              <span class="tiny-dot teal-bg"></span> Deterministic policy ·
+              <span id="policy">2026-12-v1</span>
+            </div>
+          </section>
+        </div>
+        <section class="panel account-panel" id="accounts">
+          <div class="panel-heading">
+            <div>
+              <h2>
+                Account monitor <span id="account-count" class="count">6</span>
+              </h2>
+              <p>
+                Choose an account to trace the decision and test a different
+                outcome.
+              </p>
+            </div>
+            <div class="table-controls">
+              <label class="search"
+                ><span>⌕</span
+                ><input
+                  id="search"
+                  type="search"
+                  placeholder="Search accounts"
+                  aria-label="Search accounts" /></label
+              ><select id="filter" aria-label="Filter by risk">
+                <option value="ALL">All risk levels</option>
+                <option value="HIGH">High risk</option>
+                <option value="WATCH">Watch</option>
+                <option value="LOW">Low risk</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>ACCOUNT</th>
+                  <th>SCENARIO</th>
+                  <th>INCOME DRIFT</th>
+                  <th>FUNDING GAP</th>
+                  <th>RISK LEVEL</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="results-count">Loading accounts…</span
+            ><span>Assessment date <strong>Dec 27, 2026</strong></span>
+          </div>
+        </section>
+        <div class="detail-grid">
+          <section class="panel lab-panel" id="lab">
+            <div class="panel-heading">
+              <div>
+                <div class="eyebrow">WHAT-IF SANDBOX</div>
+                <h2>Change the inputs. Trace the impact.</h2>
+                <p id="selected-description">
+                  Choose a scenario above to start.
+                </p>
+              </div>
+              <button id="reset" class="button subtle">Reset</button>
+            </div>
+            <form id="assessment-form">
+              <div class="form-grid">
+                <label
+                  >Account balance ($)<input
+                    name="currentBalance"
+                    type="number"
+                    min="0"
+                    max="10000000"
+                    step="0.01"
+                    required /></label
+                ><label
+                  >Payment amount ($)<input
+                    name="paymentAmount"
+                    type="number"
+                    min="0.01"
+                    max="10000000"
+                    step="0.01"
+                    required /></label
+                ><label
+                  >Expected deposit ($)<input
+                    name="expectedDeposit"
+                    type="number"
+                    min="0"
+                    max="10000000"
+                    step="0.01"
+                    required /></label
+                ><label
+                  >Essential spending ($)<input
+                    name="essentialSpend"
+                    type="number"
+                    min="0"
+                    max="10000000"
+                    step="0.01"
+                    required /></label
+                ><label
+                  >Payment date<input
+                    name="paymentDate"
+                    type="date"
+                    required /></label
+                ><label
+                  >Next payday<input name="nextPayday" type="date" required
+                /></label>
+              </div>
+              <p class="form-note">
+                Essential spending is the total reserved through the payment
+                date. Same-day deposits are excluded from available funds.
+              </p>
+              <div class="form-actions">
+                <span id="lab-mode"
+                  >Custom assessments require the Java API.</span
+                ><button id="assess" class="button primary" type="submit">
+                  Assess scenario <span>↗</span>
+                </button>
+              </div>
+              <p id="form-error" class="error" role="alert"></p>
+            </form>
+          </section>
+          <section class="panel decision-panel" aria-live="polite">
+            <div class="panel-heading">
+              <h2>Decision brief</h2>
+              <span id="decision-severity" class="badge">—</span>
+            </div>
+            <div class="score-line">
+              <strong id="score">—<small>/100</small></strong>
+              <div>
+                Policy risk score<small>Rule-based, not a probability</small>
+              </div>
+            </div>
+            <div class="decision-stats">
+              <div>Projected funds<strong id="projected">—</strong></div>
+              <div>Payment shortfall<strong id="shortfall">—</strong></div>
+            </div>
+            <ul id="reasons" class="reasons"></ul>
+            <div class="recommendation">
+              <span>RECOMMENDED NEXT STEP</span>
+              <p id="recommendation">—</p>
+              <small>Human review required · No action is executed</small>
+            </div>
+            <button id="download" class="button full">
+              ↓ Export assessment JSON
+            </button>
+          </section>
+        </div>
+        <section id="workflow" class="panel workflow-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>A decision you can follow</h2>
+              <p>
+                A transparent workflow from validated input to reviewable
+                recommendation.
+              </p>
+            </div>
+            <span class="chip">Execution trace</span>
+          </div>
+          <div id="trace" class="trace"></div>
+        </section>
+        <footer>
+          <span
+            >◈ Risk Sentinel <span class="footer-divider">/</span> Built for
+            clarity. Designed for review.</span
+          ><span>Java 21 · Spring Boot · Explainable rules</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
