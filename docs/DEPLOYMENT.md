@@ -1,6 +1,22 @@
 # Deployment runbook
 
-Deployment is a subsequent step. No cloud resources, billing changes, public service or GitHub Pages publication are created by the implementation branch.
+PR #1 is merged. The full Java deployment is configured by `render.yaml`; publication requires a connected hosting account. A public URL is only verified after the hosting service reports a successful deploy and the public smoke checks pass.
+
+## Full interactive deployment on Render
+
+The repository includes a [Render Blueprint](https://render.com/docs/blueprint-spec) for the existing Docker image, Java API, and dashboard on one origin. The selected plan is `free` (512 MB); no paid instance or database is requested. Free services sleep after 15 idle minutes and can take about a minute to wake. See [free-instance limits](https://render.com/docs/free); usage limits still apply.
+
+1. Connect Render and select the destination workspace. Reuse an existing Risk Sentinel service if present.
+2. Create a Blueprint from this repository's `main` branch and root `render.yaml`. Alternatively, use [Deploy to Render](https://render.com/deploy?repo=https://github.com/vineethg519/risksentinal-project).
+3. Use the GitHub integration for automatic deployments after CI passes. A service connected only by a public repository URL may require manual deployments, as documented in [Render deploys](https://render.com/docs/deploys).
+4. Keep `plan: free`, the configured container runtime, environment variables, and health path. Service names/subdomains may need a unique suffix.
+5. Wait for the Docker build, Java tests, health check and service publication. Record the actual service ID, deployment ID, deployed commit and returned URL.
+6. Verify the URL with `python3 scripts/smoke_deployment.py --base-url https://ACTUAL-HOSTNAME`.
+7. In the public browser UI, confirm **Java API connected**, modify a scenario, assess, reset and export. Only share the URL after these checks pass.
+
+The runtime permits hosting-specific `JAVA_TOOL_OPTIONS` instead of a hardcoded heap flag. The Render configuration caps heap/metaspace/code-cache, uses a smaller stack, and bounds Tomcat threads/connections for the small instance. GitHub CI builds and boots this production container under a 512 MiB memory limit, checks non-root execution and `$PORT`, then exercises real custom assessments and validation. This smoke check does not establish sustained-load capacity.
+
+For rollback, deploy the previous known-good commit/image through Render and rerun the smoke check. Preserve the actual service URL. Optional Python/Ollama narration remains local and is outside the dashboard request path.
 
 ## 1. Review and verify locally
 

@@ -46,3 +46,28 @@ jobs:
         with:
           name: browser-test-results
           path: test-results
+  container:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build production container (includes Java tests)
+        run: docker build --tag risk-sentinel:ci .
+      - name: Start with 512 MiB and hosting port configuration
+        run: |
+          docker run --detach --name risk-sentinel-smoke --memory=512m --cpus=0.5 \
+            --publish 8091:10000 --env PORT=10000 \
+            --env 'JAVA_TOOL_OPTIONS=-XX:MaxRAMPercentage=50.0 -XX:InitialRAMPercentage=10.0 -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=48m -Xss512k' \
+            --env SERVER_TOMCAT_THREADS_MAX=30 --env SERVER_TOMCAT_THREADS_MIN_SPARE=2 \
+            --env SERVER_TOMCAT_MAX_CONNECTIONS=200 --env SERVER_TOMCAT_ACCEPT_COUNT=50 \
+            risk-sentinel:ci
+      - name: Verify real container API and dashboard
+        run: |
+          test "$(docker inspect --format '{{.Config.User}}' risk-sentinel-smoke)" = sentinel
+          python3 scripts/smoke_deployment.py
+          docker stats --no-stream risk-sentinel-smoke
+      - name: Container diagnostics
+        if: always()
+        run: docker logs risk-sentinel-smoke || true
+      - name: Stop smoke container
+        if: always()
+        run: docker rm --force risk-sentinel-smoke || true
