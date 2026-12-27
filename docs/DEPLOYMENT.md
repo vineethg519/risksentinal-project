@@ -1,6 +1,6 @@
 # Deployment runbook
 
-PR #1 is merged. The full Java deployment is configured by `render.yaml`; publication requires a connected hosting account. A public URL is only verified after the hosting service reports a successful deploy and the public smoke checks pass.
+PR #1 is merged. The full Java API and dashboard are deployed at **https://risk-sentinel-iv6r.onrender.com/** using the root `render.yaml`. The public smoke checks and a browser custom-assessment flow passed. See [release evidence](RELEASE.md) for the deployed commit and service identifiers.
 
 ## Full interactive deployment on Render
 

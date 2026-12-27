@@ -113,7 +113,7 @@ Avoid saying “fully tested.” State which cases passed and the limits: no liv
 
 ## 9. Explain deployment
 
-Phase one is a static GitHub Pages showcase generated from Java results. Phase two is a same-origin Docker service hosting the UI and API together. Cloud Run is a proposed target, subject to account/billing/deployment validation. Keeping UI and API together avoids a separate cross-origin browser configuration. A scale-to-zero service can have cold-start latency.
+The full Java API and dashboard are deployed together as a Docker service on Render at https://risk-sentinel-iv6r.onrender.com/. The root `render.yaml` records the free plan, health path, port and bounded JVM/Tomcat settings. Hosted CI builds and starts the image as a non-root user under a 512 MiB limit; the public smoke script and browser checks verify custom assessments after publication. Keeping UI and API together avoids separate browser cross-origin configuration. The free service sleeps when idle and can take about a minute to wake. GitHub Pages remains an optional static showcase; Cloud Run is an alternative deployment runbook, not the current host.
 
 ## 10. A concise closing statement
 

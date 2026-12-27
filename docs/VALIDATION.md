@@ -12,9 +12,9 @@ Local implementation checks, December 27, 2026. See the test source and rerun co
 | Playwright Chromium suite | 5 passed, including a real static server under a subdirectory |
 | npm install dependency audit | 0 reported vulnerabilities in the small browser-test dependency tree at installation time |
 | Desktop/mobile screenshots | Captured and visually reviewed |
-| Docker image build/runtime | Not run: Docker daemon unavailable |
+| Docker image build/runtime | Passed in hosted CI: non-root, 512 MiB, custom port, real API smoke checks |
 | Optional LangGraph/Ollama narration | Not run: no model/runtime provisioned |
-| Hosted CI / public deployment | Pending remote workflow results and deployment |
+| Hosted CI / public deployment | Passed; Java API and dashboard verified at https://risk-sentinel-iv6r.onrender.com/ |
 
 Browser coverage includes live API custom assessment, reset, search/filter, static mode, export, failed custom-assessment recovery, mobile overflow, and an actual static server under a Pages-like subdirectory.
 
@@ -23,3 +23,5 @@ Screenshots: [desktop](screenshots/dashboard-desktop.png), [mobile](screenshots/
 Limitations: no production traffic/load test, no live bank connection, no real financial outcome evaluation, no independent security/accessibility audit, no Firefox/Safari run. Java/Python transitive dependencies and container images have not received a complete CVE scan. A passing npm audit does not establish whole-system security. CI is configured, but its hosted outcome must be checked independently.
 
 Hosted CI initially failed during browser dependency installation because `ubuntu-latest` resolved to Ubuntu 26.04, unsupported by Playwright 1.58.2. The workflow now pins Ubuntu 24.04. Final hosted results must be checked on the updated head.
+
+Public deployment verification: the smoke script passed health, dashboard, security headers, six scenarios, custom assessments, invalid money and oversized requests. In a browser, changing Alex Morgan’s balance from 420 to 2000 changed HIGH / 100 / $350 shortfall to WATCH / 20 / $0 shortfall. Reset and a fresh page load restored the baseline. See [release evidence](RELEASE.md).

@@ -1,5 +1,7 @@
 # Risk Sentinel
 
+**[Try the live interactive app](https://risk-sentinel-iv6r.onrender.com/)** · Java API + dashboard hosted on Render. The free instance may need about a minute to wake after inactivity.
+
 An explainable autopay risk sandbox: detect falling income, project payment coverage, and produce a reviewable recommendation before a scheduled payment.
 
 **Portfolio demo, synthetic data only.** This is a stateless decision-support application. It does not connect to a bank, predict a calibrated default probability, change a loan, or execute payments.
