@@ -21,3 +21,5 @@ Browser coverage includes live API custom assessment, reset, search/filter, stat
 Screenshots: [desktop](screenshots/dashboard-desktop.png), [mobile](screenshots/dashboard-mobile.png).
 
 Limitations: no production traffic/load test, no live bank connection, no real financial outcome evaluation, no independent security/accessibility audit, no Firefox/Safari run. Java/Python transitive dependencies and container images have not received a complete CVE scan. A passing npm audit does not establish whole-system security. CI is configured, but its hosted outcome must be checked independently.
+
+Hosted CI initially failed during browser dependency installation because `ubuntu-latest` resolved to Ubuntu 26.04, unsupported by Playwright 1.58.2. The workflow now pins Ubuntu 24.04. Final hosted results must be checked on the updated head.

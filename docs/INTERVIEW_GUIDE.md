@@ -107,6 +107,8 @@ Identity and authorization, consent, encrypted persistence, append-only audit re
 
 Show `RiskEngineTest`: coverage at exact money/threshold boundaries, same-day settlement, failed delay, year rollover and invalid dates. Show `RiskApiTest`: HTTP validation, malformed input, request limit, health and static fixture parity. Show browser tests: real requests, custom inputs, filtering, download, service failures and mobile overflow.
 
+Hosted CI exposed a platform dependency: `ubuntu-latest` had moved to Ubuntu 26.04, unsupported by the pinned Playwright release. The workflow pins Ubuntu 24.04 to keep the browser environment compatible. Explain why a package lock alone does not pin an operating system.
+
 Avoid saying “fully tested.” State which cases passed and the limits: no live Ollama, container runtime, cloud deployment, sustained load, real bank integration, Firefox/Safari or independent accessibility/security audit unless separately verified.
 
 ## 9. Explain deployment
