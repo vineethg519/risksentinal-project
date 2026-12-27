@@ -40,3 +40,15 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+# Local Python dependencies and secrets
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+node_modules/
+test-results/
+playwright-report/
+.idea/

@@ -1,0 +1,321 @@
+[
+  {
+    "id": "income-drift",
+    "title": "Silent income drift",
+    "description": "A smaller paycheck quietly erodes the payment buffer.",
+    "input": {
+      "ownerName": "Alex Morgan",
+      "currentBalance": 420,
+      "paymentAmount": 650,
+      "asOfDate": "2026-12-27",
+      "paymentDate": "2026-12-30",
+      "nextPayday": "2026-12-31",
+      "expectedDeposit": 1100,
+      "essentialSpend": 120,
+      "depositHistory": [2400, 2500, 2300, 2400]
+    },
+    "assessment": {
+      "policyVersion": "2026-12-v1",
+      "severity": "HIGH",
+      "riskScore": 100,
+      "baselineDeposit": 2400.0,
+      "incomeDriftPercent": -54.2,
+      "projectedBalance": 300.0,
+      "shortfall": 350.0,
+      "suggestedDelayDays": 2,
+      "recommendation": "Review a 2-day payment delay with the account owner and lender. Approval is required.",
+      "reasons": [
+        "Projected funds do not cover the scheduled payment.",
+        "Expected income is at least 20% below the historical deposit average.",
+        "The next deposit arrives after the payment date."
+      ],
+      "trace": [
+        {
+          "name": "Ingest",
+          "status": "complete",
+          "detail": "Validated a synthetic account snapshot and 4 historical deposits."
+        },
+        {
+          "name": "Analyze",
+          "status": "complete",
+          "detail": "Compared expected income with the historical mean; drift is -54.2%."
+        },
+        {
+          "name": "Project",
+          "status": "complete",
+          "detail": "Reserved essential spending and counted only deposits before the payment date."
+        },
+        {
+          "name": "Recommend",
+          "status": "review",
+          "detail": "Review a 2-day payment delay with the account owner and lender. Approval is required."
+        }
+      ]
+    }
+  },
+  {
+    "id": "payday-mismatch",
+    "title": "Payday mismatch",
+    "description": "Healthy income, but the deposit lands after autopay.",
+    "input": {
+      "ownerName": "Jordan Lee",
+      "currentBalance": 380,
+      "paymentAmount": 720,
+      "asOfDate": "2026-12-27",
+      "paymentDate": "2026-12-29",
+      "nextPayday": "2027-01-02",
+      "expectedDeposit": 2400,
+      "essentialSpend": 180,
+      "depositHistory": [2400, 2500, 2300, 2400]
+    },
+    "assessment": {
+      "policyVersion": "2026-12-v1",
+      "severity": "HIGH",
+      "riskScore": 80,
+      "baselineDeposit": 2400.0,
+      "incomeDriftPercent": 0.0,
+      "projectedBalance": 200.0,
+      "shortfall": 520.0,
+      "suggestedDelayDays": 5,
+      "recommendation": "Review a 5-day payment delay with the account owner and lender. Approval is required.",
+      "reasons": [
+        "Projected funds do not cover the scheduled payment.",
+        "The next deposit arrives after the payment date."
+      ],
+      "trace": [
+        {
+          "name": "Ingest",
+          "status": "complete",
+          "detail": "Validated a synthetic account snapshot and 4 historical deposits."
+        },
+        {
+          "name": "Analyze",
+          "status": "complete",
+          "detail": "Compared expected income with the historical mean; drift is 0.0%."
+        },
+        {
+          "name": "Project",
+          "status": "complete",
+          "detail": "Reserved essential spending and counted only deposits before the payment date."
+        },
+        {
+          "name": "Recommend",
+          "status": "review",
+          "detail": "Review a 5-day payment delay with the account owner and lender. Approval is required."
+        }
+      ]
+    }
+  },
+  {
+    "id": "stable",
+    "title": "Healthy account",
+    "description": "A funded account with a stable deposit pattern.",
+    "input": {
+      "ownerName": "Sam Rivera",
+      "currentBalance": 1850,
+      "paymentAmount": 650,
+      "asOfDate": "2026-12-27",
+      "paymentDate": "2026-12-30",
+      "nextPayday": "2026-12-29",
+      "expectedDeposit": 2400,
+      "essentialSpend": 400,
+      "depositHistory": [2400, 2500, 2300, 2400]
+    },
+    "assessment": {
+      "policyVersion": "2026-12-v1",
+      "severity": "LOW",
+      "riskScore": 0,
+      "baselineDeposit": 2400.0,
+      "incomeDriftPercent": 0.0,
+      "projectedBalance": 3850.0,
+      "shortfall": 0.0,
+      "suggestedDelayDays": 0,
+      "recommendation": "Keep the current payment schedule; continue monitoring.",
+      "reasons": [
+        "Projected funds cover the scheduled payment after essential spending."
+      ],
+      "trace": [
+        {
+          "name": "Ingest",
+          "status": "complete",
+          "detail": "Validated a synthetic account snapshot and 4 historical deposits."
+        },
+        {
+          "name": "Analyze",
+          "status": "complete",
+          "detail": "Compared expected income with the historical mean; drift is 0.0%."
+        },
+        {
+          "name": "Project",
+          "status": "complete",
+          "detail": "Reserved essential spending and counted only deposits before the payment date."
+        },
+        {
+          "name": "Recommend",
+          "status": "review",
+          "detail": "Keep the current payment schedule; continue monitoring."
+        }
+      ]
+    }
+  },
+  {
+    "id": "watch",
+    "title": "Early warning",
+    "description": "Income is falling while the payment remains covered.",
+    "input": {
+      "ownerName": "Taylor Chen",
+      "currentBalance": 2200,
+      "paymentAmount": 650,
+      "asOfDate": "2026-12-27",
+      "paymentDate": "2026-12-30",
+      "nextPayday": "2026-12-31",
+      "expectedDeposit": 1500,
+      "essentialSpend": 300,
+      "depositHistory": [2400, 2500, 2300, 2400]
+    },
+    "assessment": {
+      "policyVersion": "2026-12-v1",
+      "severity": "WATCH",
+      "riskScore": 20,
+      "baselineDeposit": 2400.0,
+      "incomeDriftPercent": -37.5,
+      "projectedBalance": 1900.0,
+      "shortfall": 0.0,
+      "suggestedDelayDays": 0,
+      "recommendation": "Monitor income trend and confirm the next deposit.",
+      "reasons": [
+        "Projected funds cover the scheduled payment after essential spending.",
+        "Expected income is at least 20% below the historical deposit average."
+      ],
+      "trace": [
+        {
+          "name": "Ingest",
+          "status": "complete",
+          "detail": "Validated a synthetic account snapshot and 4 historical deposits."
+        },
+        {
+          "name": "Analyze",
+          "status": "complete",
+          "detail": "Compared expected income with the historical mean; drift is -37.5%."
+        },
+        {
+          "name": "Project",
+          "status": "complete",
+          "detail": "Reserved essential spending and counted only deposits before the payment date."
+        },
+        {
+          "name": "Recommend",
+          "status": "review",
+          "detail": "Monitor income trend and confirm the next deposit."
+        }
+      ]
+    }
+  },
+  {
+    "id": "funding-gap",
+    "title": "Persistent funding gap",
+    "description": "Moving the payment date will not close the gap.",
+    "input": {
+      "ownerName": "Casey Parker",
+      "currentBalance": 100,
+      "paymentAmount": 1800,
+      "asOfDate": "2026-12-27",
+      "paymentDate": "2026-12-30",
+      "nextPayday": "2026-12-31",
+      "expectedDeposit": 900,
+      "essentialSpend": 250,
+      "depositHistory": [2400, 2500, 2300, 2400]
+    },
+    "assessment": {
+      "policyVersion": "2026-12-v1",
+      "severity": "HIGH",
+      "riskScore": 100,
+      "baselineDeposit": 2400.0,
+      "incomeDriftPercent": -62.5,
+      "projectedBalance": -150.0,
+      "shortfall": 1950.0,
+      "suggestedDelayDays": 0,
+      "recommendation": "Request a manual funding review; a payment delay alone does not resolve the projected shortfall.",
+      "reasons": [
+        "Projected funds do not cover the scheduled payment.",
+        "Expected income is at least 20% below the historical deposit average.",
+        "The next deposit arrives after the payment date."
+      ],
+      "trace": [
+        {
+          "name": "Ingest",
+          "status": "complete",
+          "detail": "Validated a synthetic account snapshot and 4 historical deposits."
+        },
+        {
+          "name": "Analyze",
+          "status": "complete",
+          "detail": "Compared expected income with the historical mean; drift is -62.5%."
+        },
+        {
+          "name": "Project",
+          "status": "complete",
+          "detail": "Reserved essential spending and counted only deposits before the payment date."
+        },
+        {
+          "name": "Recommend",
+          "status": "review",
+          "detail": "Request a manual funding review; a payment delay alone does not resolve the projected shortfall."
+        }
+      ]
+    }
+  },
+  {
+    "id": "same-day",
+    "title": "Same-day settlement",
+    "description": "Deposit and payment share a date; ordering is uncertain.",
+    "input": {
+      "ownerName": "Riley Brooks",
+      "currentBalance": 200,
+      "paymentAmount": 650,
+      "asOfDate": "2026-12-27",
+      "paymentDate": "2026-12-30",
+      "nextPayday": "2026-12-30",
+      "expectedDeposit": 2400,
+      "essentialSpend": 100,
+      "depositHistory": [2400, 2500, 2300, 2400]
+    },
+    "assessment": {
+      "policyVersion": "2026-12-v1",
+      "severity": "HIGH",
+      "riskScore": 80,
+      "baselineDeposit": 2400.0,
+      "incomeDriftPercent": 0.0,
+      "projectedBalance": 100.0,
+      "shortfall": 550.0,
+      "suggestedDelayDays": 1,
+      "recommendation": "Review a 1-day payment delay with the account owner and lender. Approval is required.",
+      "reasons": [
+        "Projected funds do not cover the scheduled payment.",
+        "Same-day income is excluded because deposit settlement order is unknown."
+      ],
+      "trace": [
+        {
+          "name": "Ingest",
+          "status": "complete",
+          "detail": "Validated a synthetic account snapshot and 4 historical deposits."
+        },
+        {
+          "name": "Analyze",
+          "status": "complete",
+          "detail": "Compared expected income with the historical mean; drift is 0.0%."
+        },
+        {
+          "name": "Project",
+          "status": "complete",
+          "detail": "Reserved essential spending and counted only deposits before the payment date."
+        },
+        {
+          "name": "Recommend",
+          "status": "review",
+          "detail": "Review a 1-day payment delay with the account owner and lender. Approval is required."
+        }
+      ]
+    }
+  }
+]

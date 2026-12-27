@@ -1,6 +1,4 @@
-langgraph
-langchain
-langchain-community
-httpx
-mcp
-langchain-ollama
+# Optional --explain mode only. The default CLI uses the Python standard library.
+# Compatible major ranges, not a reproducible lock; resolve and audit before hosting.
+langgraph>=1.0,<2
+langchain-ollama>=1.0,<2
